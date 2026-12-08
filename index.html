@@ -16,6 +16,17 @@
 
   <main>
     <section>
+      <form id="set-form" class="set-builder">
+        <h2>Собрать набор на сумму</h2>
+        <div class="set-row">
+          <input id="budget" inputmode="numeric" placeholder="Ваш бюджет, ₽" aria-label="Бюджет в рублях" maxlength="9">
+          <button type="submit">Подобрать</button>
+        </div>
+        <p id="set-message"></p>
+        <ul id="set-list"></ul>
+        <button id="set-add" type="button" hidden>Добавить набор в корзину</button>
+      </form>
+
       <div class="filters">
         <input id="search" type="search" placeholder="Поиск товаров" maxlength="50">
         <select id="category">
@@ -41,5 +52,6 @@
   <!-- Порядок важен: сначала данные, потом логика -->
   <script src="products.js"></script>
   <script src="app.js"></script>
+  <script src="set-builder.js"></script>
 </body>
 </html>

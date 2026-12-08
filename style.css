@@ -143,3 +143,41 @@ main {
   flex: 1;
   min-width: 180px;
 }
+
+.set-builder {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #ece8ff;
+  border-radius: 12px;
+}
+
+.set-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.set-builder input,
+.set-builder button {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.set-builder button {
+  border-color: #5b3df5;
+  background: #5b3df5;
+  color: white;
+  cursor: pointer;
+}
+
+.set-builder ul {
+  margin: 8px 0 12px 20px;
+}
+
+/* Без этого правила стиль кнопки перебивал бы атрибут hidden */
+[hidden] {
+  display: none !important;
+}
