@@ -22,7 +22,11 @@ body {
 }
 
 main {
-  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  align-items: start;
+  gap: 24px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 24px 16px;
 }
@@ -70,4 +74,51 @@ main {
 
 .card button:hover {
   background: #4527d9;
+}
+
+.cart {
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+}
+
+.cart-list {
+  list-style: none;
+}
+
+.cart-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.cart-controls button {
+  min-width: 30px;
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+}
+
+.cart-controls .remove {
+  margin-left: auto;
+}
+
+#cart-empty {
+  margin-top: 12px;
+  color: #777;
+}
+
+/* На узком экране корзина уезжает под каталог */
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+  }
 }
