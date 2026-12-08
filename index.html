@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Полка — мини-маркетплейс</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Полка</h1>
+    <div class="cart-info">
+      Корзина: <span id="cart-count">0</span> шт. на <span id="cart-total">0 ₽</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="catalog" class="catalog"></div>
+  </main>
+
+  <!-- Порядок важен: сначала данные, потом логика -->
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
