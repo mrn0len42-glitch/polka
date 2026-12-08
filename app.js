@@ -8,6 +8,10 @@ const countElement = document.getElementById("cart-count");
 const totalElement = document.getElementById("cart-total");
 const cartListElement = document.getElementById("cart-list");
 const cartEmptyElement = document.getElementById("cart-empty");
+const catalogEmptyElement = document.getElementById("catalog-empty");
+const searchElement = document.getElementById("search");
+const categoryElement = document.getElementById("category");
+const sortElement = document.getElementById("sort");
 
 // Читает сохранённую корзину. Если данные испорчены, возвращает пустую
 function loadCart() {
@@ -65,9 +69,35 @@ function createCard(product) {
   return card;
 }
 
-// Выводит все товары на страницу
+// Заполняет список категорий из самих товаров, без повторов
+function fillCategories() {
+  const categories = new Set(PRODUCTS.map((product) => product.category));
+  categories.forEach((category) => {
+    categoryElement.append(new Option(category, category));
+  });
+}
+
+// Возвращает товары с учётом поиска, категории и сортировки
+function getVisibleProducts() {
+  const query = searchElement.value.trim().toLowerCase();
+  const category = categoryElement.value;
+
+  const result = PRODUCTS.filter((product) =>
+    product.name.toLowerCase().includes(query) &&
+    (category === "" || product.category === category)
+  );
+
+  if (sortElement.value === "asc") result.sort((a, b) => a.price - b.price);
+  if (sortElement.value === "desc") result.sort((a, b) => b.price - a.price);
+  return result;
+}
+
+// Выводит подходящие товары на страницу
 function renderCatalog() {
-  PRODUCTS.forEach((product) => catalogElement.append(createCard(product)));
+  const products = getVisibleProducts();
+  catalogElement.innerHTML = "";
+  products.forEach((product) => catalogElement.append(createCard(product)));
+  catalogEmptyElement.hidden = products.length > 0;
 }
 
 // Создаёт кнопку с обработчиком нажатия
@@ -131,5 +161,10 @@ function removeFromCart(id) {
   renderCart();
 }
 
+searchElement.addEventListener("input", renderCatalog);
+categoryElement.addEventListener("change", renderCatalog);
+sortElement.addEventListener("change", renderCatalog);
+
+fillCategories();
 renderCatalog();
 renderCart();

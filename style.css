@@ -122,3 +122,24 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filters input,
+.filters select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 180px;
+}

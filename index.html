@@ -15,7 +15,21 @@
   </header>
 
   <main>
-    <div id="catalog" class="catalog"></div>
+    <section>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Поиск товаров" maxlength="50">
+        <select id="category">
+          <option value="">Все категории</option>
+        </select>
+        <select id="sort">
+          <option value="">Без сортировки</option>
+          <option value="asc">Сначала дешёвые</option>
+          <option value="desc">Сначала дорогие</option>
+        </select>
+      </div>
+      <p id="catalog-empty" hidden>Ничего не найдено. Измените запрос или категорию.</p>
+      <div id="catalog" class="catalog"></div>
+    </section>
 
     <aside class="cart">
       <h2>Корзина</h2>
